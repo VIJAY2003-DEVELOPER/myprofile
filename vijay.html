@@ -5,65 +5,88 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vijaysivaprakash S - Flutter Developer</title>
+    <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
     <style>
+        /* CSS Variables - Dark Mode (Default) */
         :root {
-            --gold: #D4AF37;
-            --gold-light: #F4E4BA;
-            --gold-dark: #B8941F;
-            --black: #0a0a0a;
-            --charcoal: #1a1a1a;
-            --charcoal-light: #2a2a2a;
-            --white: #ffffff;
-            --gray: #888888;
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.08);
+            --bg-color: #020617; /* Deep Slate */
+            --surface-color: #0f172a;
+            --surface-hover: #1e293b;
+            --border-color: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            
+            /* Flutter Blue Gradient Theme */
+            --accent-main: #38bdf8;
+            --accent-dark: #2563eb;
+            --accent-glow: rgba(56, 189, 248, 0.15);
+            
+            --nav-bg: rgba(15, 23, 42, 0.7);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            
+            --transition-bounce: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --transition-smooth: all 0.3s ease;
         }
 
+        /* CSS Variables - Light Mode */
+        body.light-mode {
+            --bg-color: #f8fafc;
+            --surface-color: #ffffff;
+            --surface-hover: #f1f5f9;
+            --border-color: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            
+            --accent-main: #0284c7;
+            --accent-dark: #1d4ed8;
+            --accent-glow: rgba(2, 132, 199, 0.1);
+            
+            --nav-bg: rgba(255, 255, 255, 0.8);
+            --card-shadow: 0 10px 30px rgba(148, 163, 184, 0.1);
+        }
+
+        /* Reset & Base */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--black);
-            color: var(--white);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
             overflow-x: hidden;
-            transition: background 0.5s ease, color 0.5s ease;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            line-height: 1.6;
         }
 
-        body.light-mode {
-            --black: #f5f5f5;
-            --charcoal: #ffffff;
-            --charcoal-light: #f0f0f0;
-            --white: #1a1a1a;
-            --gray: #666666;
-            --glass-bg: rgba(0, 0, 0, 0.03);
-            --glass-border: rgba(0, 0, 0, 0.08);
-            background: #f5f5f5;
-            color: #1a1a1a;
+        h1, h2, h3, h4, h5, h6, .navbar-brand, .stat-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
-        body.light-mode .glass-card {
-            background: rgba(255, 255, 255, 0.7);
-            border: 1px solid rgba(0, 0, 0, 0.1);
+        /* Typography Utilities */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent-main), var(--accent-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
         }
 
-        body.light-mode .navbar {
-            background: rgba(255, 255, 255, 0.9) !important;
-        }
-
-        body.light-mode .timeline-dot {
-            background: var(--gold);
-        }
-
-        /* Particles Canvas */
+        /* Background Effects */
         #particles-canvas {
             position: fixed;
             top: 0;
@@ -74,106 +97,168 @@
             pointer-events: none;
         }
 
-        /* Navbar */
-        .navbar {
-            background: rgba(10, 10, 10, 0.85) !important;
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--glass-border);
-            transition: all 0.4s ease;
+        .bg-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+            top: -200px;
+            right: -200px;
+        }
+
+        /* Floating Navbar */
+        .navbar-wrapper {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            width: 100%;
             z-index: 1000;
+            display: flex;
+            justify-content: center;
+            padding: 0 20px;
+        }
+
+        .navbar.custom-nav {
+            background: var(--nav-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 10px 25px;
+            width: 100%;
+            max-width: 1000px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition-smooth);
         }
 
         .navbar-brand {
-            font-family: 'Playfair Display', serif;
-            font-weight: 700;
-            color: var(--gold) !important;
-            font-size: 1.5rem;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--text-primary) !important;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-brand span {
+            color: var(--accent-main);
         }
 
         .nav-link {
-            color: var(--white) !important;
+            color: var(--text-secondary) !important;
             font-weight: 500;
-            transition: color 0.3s ease;
-            position: relative;
+            font-size: 0.95rem;
+            margin: 0 5px;
+            padding: 8px 16px !important;
+            border-radius: 30px;
+            transition: var(--transition-smooth);
         }
 
-        .nav-link:hover,
-        .nav-link.active {
-            color: var(--gold) !important;
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-primary) !important;
+            background: rgba(148, 163, 184, 0.1);
         }
 
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--gold);
-            transition: width 0.3s ease;
+        .navbar-toggler {
+            border: none;
+            color: var(--text-primary);
         }
-
-        .nav-link:hover::after,
-        .nav-link.active::after {
-            width: 100%;
-        }
-
-        /* Glass Card */
-        .glass-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 2rem;
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-        }
-
-        .glass-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.1);
-        }
-
-        /* Gold Gradient Text */
-        .gold-text {
-            background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        
+        .navbar-toggler:focus {
+            box-shadow: none;
         }
 
         /* Buttons */
-        .btn-gold {
-            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-            color: var(--black);
+        .btn-custom-primary {
+            background: linear-gradient(135deg, var(--accent-main), var(--accent-dark));
+            color: #ffffff;
             border: none;
-            padding: 12px 30px;
-            border-radius: 50px;
+            padding: 12px 28px;
+            border-radius: 30px;
             font-weight: 600;
-            transition: all 0.3s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: var(--transition-bounce);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .btn-custom-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--accent-glow);
+            color: #ffffff;
+        }
+
+        .btn-custom-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: var(--transition-bounce);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-custom-secondary:hover {
+            background: var(--surface-hover);
+            border-color: var(--text-secondary);
+            transform: translateY(-3px);
+            color: var(--text-primary);
+        }
+
+        /* Custom Cards */
+        .modern-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: var(--transition-bounce);
             position: relative;
             overflow: hidden;
+            box-shadow: var(--card-shadow);
+            z-index: 1;
         }
 
-        .btn-gold:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
-            color: var(--black);
+        .modern-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-main);
+            box-shadow: 0 15px 35px var(--accent-glow);
         }
 
-        .btn-outline-gold {
-            background: transparent;
-            color: var(--gold);
-            border: 2px solid var(--gold);
-            padding: 12px 30px;
-            border-radius: 50px;
+        /* Section Styling */
+        section {
+            padding: 100px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-subtitle {
+            color: var(--accent-main);
             font-weight: 600;
-            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+            display: block;
         }
 
-        .btn-outline-gold:hover {
-            background: var(--gold);
-            color: var(--black);
-            transform: translateY(-2px);
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0;
+            letter-spacing: -1px;
         }
 
         /* Hero Section */
@@ -181,618 +266,189 @@
             min-height: 100vh;
             display: flex;
             align-items: center;
-            position: relative;
-            overflow: hidden;
-            padding-top: 80px;
+            padding-top: 120px;
         }
 
-        .hero-content h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.5rem;
-            font-weight: 700;
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
             margin-bottom: 1rem;
+            letter-spacing: -1.5px;
         }
 
-        .hero-content .subtitle {
-            font-size: 1.3rem;
-            color: var(--gray);
-            margin-bottom: 1.5rem;
-        }
-
-        .hero-content .tagline {
-            font-size: 1.1rem;
-            color: var(--gold);
-            font-style: italic;
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
             margin-bottom: 2rem;
+            max-width: 600px;
         }
 
-        .hero-info {
-            margin-bottom: 2rem;
-        }
-
-        .hero-info p {
-            margin-bottom: 0.5rem;
-            color: var(--gray);
-        }
-
-        .hero-info i {
-            color: var(--gold);
-            margin-right: 10px;
-            width: 20px;
-        }
-
-        .hero-profile-img {
-            width: 350px;
-            height: 350px;
+        /* Animated Profile Image */
+        .hero-image-wrapper {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 0 auto;
             border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid var(--gold);
-            box-shadow: 0 0 60px rgba(212, 175, 55, 0.3);
-            position: relative;
-            z-index: 2;
-            animation: float 6s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-20px);
-            }
-        }
-
-        .hero-img-container {
-            position: relative;
-        }
-
-        .hero-img-container::before {
+        .hero-image-wrapper::before {
             content: '';
             position: absolute;
-            top: -20px;
-            left: -20px;
-            width: 390px;
-            height: 390px;
+            inset: -4px;
             border-radius: 50%;
-            border: 2px solid rgba(212, 175, 55, 0.2);
-            animation: rotate 20s linear infinite;
+            background: linear-gradient(135deg, var(--accent-main), var(--accent-dark), transparent, transparent);
+            animation: rotate-gradient 10s linear infinite;
+            z-index: 0;
         }
 
-        @keyframes rotate {
-            from {
-                transform: rotate(0deg);
-            }
-
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        .floating-icon {
-            position: absolute;
-            font-size: 2rem;
-            color: var(--gold);
-            opacity: 0.6;
-            animation: float-icon 4s ease-in-out infinite;
-        }
-
-        @keyframes float-icon {
-
-            0%,
-            100% {
-                transform: translateY(0) rotate(0deg);
-            }
-
-            50% {
-                transform: translateY(-15px) rotate(10deg);
-            }
-        }
-
-        /* Section Titles */
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 3rem;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 60px;
-            height: 3px;
-            background: linear-gradient(90deg, var(--gold), transparent);
-        }
-
-        /* About Section */
-        .about-card {
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), rgba(26, 26, 26, 0.8));
-            border: 1px solid rgba(212, 175, 55, 0.1);
-        }
-
-        .about-highlight {
-            background: rgba(212, 175, 55, 0.1);
-            border-left: 3px solid var(--gold);
-            padding: 1rem 1.5rem;
-            border-radius: 0 10px 10px 0;
-            margin-bottom: 1rem;
-        }
-
-        /* Skills Section */
-        .skill-card {
-            text-align: center;
-            padding: 2rem 1rem;
-        }
-
-        .skill-icon {
-            font-size: 2.5rem;
-            color: var(--gold);
-            margin-bottom: 1rem;
-        }
-
-        .skill-name {
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        .skill-bar {
-            height: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        body.light-mode .skill-bar {
-            background: rgba(0, 0, 0, 0.1);
-        }
-
-        .skill-progress {
+        .hero-image {
+            width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, var(--gold), var(--gold-dark));
-            border-radius: 10px;
-            width: 0;
-            transition: width 1.5s ease;
-        }
-
-        .skill-percent {
-            font-size: 0.85rem;
-            color: var(--gold);
-            margin-top: 0.5rem;
-        }
-
-        /* Experience Timeline */
-        .timeline {
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid var(--bg-color);
             position: relative;
-            padding-left: 40px;
+            z-index: 1;
         }
 
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 15px;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: linear-gradient(180deg, var(--gold), transparent);
+        @keyframes rotate-gradient {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Tech Badges */
+        .badge-tech {
+            background: var(--surface-hover);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-smooth);
+        }
+        
+        .badge-tech i {
+            color: var(--accent-main);
+        }
+
+        .badge-tech:hover {
+            border-color: var(--accent-main);
+            background: var(--accent-glow);
+        }
+
+        /* Bento Grid Specifics */
+        .bento-card {
+            height: 100%;
+            padding: 2rem;
+        }
+        
+        .bento-icon {
+            font-size: 2rem;
+            color: var(--accent-main);
+            margin-bottom: 1rem;
+            display: inline-block;
+            background: var(--accent-glow);
+            padding: 15px;
+            border-radius: 16px;
+        }
+
+        /* Timeline / Experience */
+        .timeline-container {
+            border-left: 2px dashed var(--border-color);
+            padding-left: 30px;
+            margin-left: 15px;
         }
 
         .timeline-item {
             position: relative;
-            margin-bottom: 2rem;
-            opacity: 0;
-            transform: translateX(-20px);
-            transition: all 0.6s ease;
-        }
-
-        .timeline-item.visible {
-            opacity: 1;
-            transform: translateX(0);
+            margin-bottom: 3rem;
         }
 
         .timeline-dot {
             position: absolute;
-            left: -33px;
-            top: 5px;
-            width: 16px;
-            height: 16px;
-            background: var(--gold);
+            left: -40px;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            background: var(--bg-color);
+            border: 4px solid var(--accent-main);
             border-radius: 50%;
-            border: 3px solid var(--black);
-            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
-        }
-
-        body.light-mode .timeline-dot {
-            border-color: #f5f5f5;
+            box-shadow: 0 0 10px var(--accent-glow);
         }
 
         .timeline-date {
-            color: var(--gold);
+            font-size: 0.85rem;
             font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        .timeline-title {
-            font-weight: 700;
-            font-size: 1.2rem;
+            color: var(--accent-main);
+            text-transform: uppercase;
+            letter-spacing: 1px;
             margin-bottom: 0.5rem;
-        }
-
-        .timeline-company {
-            color: var(--gray);
-            font-size: 0.95rem;
-            margin-bottom: 1rem;
+            display: block;
         }
 
         .timeline-list {
             list-style: none;
             padding: 0;
+            margin-top: 1rem;
         }
 
         .timeline-list li {
-            padding-left: 1.5rem;
             position: relative;
+            padding-left: 20px;
             margin-bottom: 0.5rem;
-            color: var(--gray);
-        }
-
-        .timeline-list li::before {
-            content: '▸';
-            position: absolute;
-            left: 0;
-            color: var(--gold);
-        }
-
-        /* Projects Section */
-        .project-card {
-            overflow: hidden;
-            position: relative;
-        }
-
-        .project-card img {
-            width: 100%;
-            height: 100%;
-            min-height: 400px;
-            object-fit: cover;
-            border-radius: 15px;
-            margin-bottom: 1.5rem;
-            transition: transform 0.5s ease;
-        }
-
-        .project-card:hover img {
-            transform: scale(1.05);
-        }
-
-        .project-title {
-            font-weight: 700;
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-type {
-            color: var(--gold);
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-        }
-
-        .project-features {
-            list-style: none;
-            padding: 0;
-            margin-bottom: 1rem;
-        }
-
-        .project-features li {
-            padding-left: 1.2rem;
-            position: relative;
-            margin-bottom: 0.3rem;
-            font-size: 0.9rem;
-            color: var(--gray);
-        }
-
-        .project-features li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--gold);
-            font-weight: bold;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .tech-badge {
-            background: rgba(212, 175, 55, 0.15);
-            color: var(--gold);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-
-        /* Project Detail Card */
-        .project-detail-card {
-            border-left: 4px solid var(--gold);
-            padding-left: 1.5rem;
-            margin-top: 1.5rem;
-        }
-
-        .project-detail-card h6 {
-            color: var(--gold);
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-detail-card ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .project-detail-card ul li {
-            padding-left: 1.2rem;
-            position: relative;
-            margin-bottom: 0.4rem;
-            font-size: 0.9rem;
-            color: var(--gray);
-            line-height: 1.6;
-        }
-
-        .project-detail-card ul li::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: var(--gold);
-        }
-
-        /* Mini Projects Grid */
-        .mini-project-card {
-            padding: 1.5rem;
-            text-align: center;
-            transition: all 0.4s ease;
-        }
-
-        .mini-project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.15);
-        }
-
-        .mini-project-icon {
-            font-size: 2.5rem;
-            color: var(--gold);
-            margin-bottom: 1rem;
-        }
-
-        .mini-project-title {
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .mini-project-desc {
-            font-size: 0.9rem;
-            color: var(--gray);
-        }
-
-        /* Education Section */
-        /* .education-card {
-            position: relative;
-            overflow: hidden;
-        } */
-
-        .education-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 100px;
-            height: 100px;
-            background: radial-gradient(circle, rgba(212, 175, 55, 0.1), transparent);
-            border-radius: 50%;
-        }
-
-        .edu-institution {
-            font-weight: 700;
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .edu-degree {
-            color: var(--gold);
-            font-weight: 600;
-            margin-bottom: 0.3rem;
-        }
-
-        .edu-branch {
-            color: var(--gray);
-            margin-bottom: 0.5rem;
-        }
-
-        .edu-cgpa {
-            background: rgba(212, 175, 55, 0.15);
-            color: var(--gold);
-            display: inline-block;
-            padding: 4px 15px;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        /* Stats Section */
-        .stat-card {
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .stat-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--gold);
-            line-height: 1;
-        }
-
-        .stat-label {
-            color: var(--gray);
-            margin-top: 0.5rem;
+            color: var(--text-secondary);
             font-size: 0.95rem;
         }
 
-        /* Contact Section */
-        .contact-card {
-            text-align: center;
-            padding: 3rem 2rem;
+        .timeline-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-main);
+            font-weight: bold;
         }
 
-        .contact-icon {
-            font-size: 2.5rem;
-            color: var(--gold);
-            margin-bottom: 1rem;
+        /* Project Cards */
+        .project-image-container {
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            position: relative;
         }
 
-        .contact-label {
-            font-weight: 600;
+        .project-image-container img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .modern-card:hover .project-image-container img {
+            transform: scale(1.05);
+        }
+
+        /* Stats */
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1;
             margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .contact-value {
-            color: var(--gray);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .contact-value:hover {
-            color: var(--gold);
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .social-link {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: rgba(212, 175, 55, 0.1);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--gold);
-            font-size: 1.3rem;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-
-        .social-link:hover {
-            background: var(--gold);
-            color: var(--black);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--charcoal);
-            border-top: 1px solid var(--glass-border);
-            padding: 2rem 0;
-            text-align: center;
-        }
-
-        footer p {
-            color: var(--gray);
-            margin: 0;
-        }
-
-        footer .gold-text {
-            font-weight: 600;
-        }
-
-        /* Scroll Reveal */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Typing Effect */
-        .typing-text::after {
-            content: '|';
-            animation: blink 1s infinite;
-        }
-
-        @keyframes blink {
-
-            0%,
-            100% {
-                opacity: 1;
-            }
-
-            50% {
-                opacity: 0;
-            }
-        }
-
-        /* Gradient Blobs */
-        .gradient-blob {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(100px);
-            opacity: 0.15;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .blob-1 {
-            width: 400px;
-            height: 400px;
-            background: var(--gold);
-            top: 10%;
-            right: -100px;
-            animation: blob-move 20s ease-in-out infinite;
-        }
-
-        .blob-2 {
-            width: 300px;
-            height: 300px;
-            background: var(--gold-dark);
-            bottom: 20%;
-            left: -100px;
-            animation: blob-move 25s ease-in-out infinite reverse;
-        }
-
-        @keyframes blob-move {
-
-            0%,
-            100% {
-                transform: translate(0, 0) scale(1);
-            }
-
-            33% {
-                transform: translate(30px, -30px) scale(1.1);
-            }
-
-            66% {
-                transform: translate(-20px, 20px) scale(0.9);
-            }
-        }
-
-        /* Dark/Light Toggle */
+        /* Theme Toggle */
         .theme-toggle {
             position: fixed;
             bottom: 30px;
@@ -800,385 +456,218 @@
             width: 50px;
             height: 50px;
             border-radius: 50%;
-            background: var(--gold);
-            color: var(--black);
-            border: none;
-            font-size: 1.3rem;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 1.2rem;
             cursor: pointer;
             z-index: 1000;
-            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
-            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition-bounce);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .theme-toggle:hover {
-            transform: scale(1.1);
+            transform: translateY(-5px) rotate(15deg);
+            border-color: var(--accent-main);
+            color: var(--accent-main);
         }
 
-        /* Image Upload Placeholder */
-        .profile-upload-hint {
-            position: absolute;
-            bottom: -40px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(212, 175, 55, 0.9);
-            color: var(--black);
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            white-space: nowrap;
+        /* Scroll Animations */
+        .reveal {
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        .hero-img-container:hover .profile-upload-hint {
+        .reveal.visible {
             opacity: 1;
+            transform: translateY(0);
         }
 
-        /* Responsive */
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 0;
+            text-align: center;
+            background: var(--surface-color);
+        }
+
+        /* Responsive Fixes */
         @media (max-width: 991px) {
-            .hero-content h1 {
+            .hero-section {
+                text-align: center;
+                padding-top: 150px;
+            }
+            .hero-image-wrapper {
+                margin: 3rem auto 0;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .timeline-container {
+                padding-left: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar.custom-nav {
+                padding: 10px 15px;
+            }
+            .modern-card {
+                padding: 1.5rem;
+            }
+            .stat-number {
                 font-size: 2.5rem;
             }
-
-            .hero-profile-img {
-                width: 280px;
-                height: 280px;
-            }
-
-            .hero-img-container::before {
-                width: 320px;
-                height: 320px;
-            }
-        }
-
-        @media (max-width: 767px) {
-            .hero-content h1 {
-                font-size: 2rem;
-            }
-
-            .hero-profile-img {
-                width: 220px;
-                height: 220px;
-            }
-
-            .hero-img-container::before {
-                width: 260px;
-                height: 260px;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .stat-number {
-                font-size: 2rem;
-            }
-        }
-
-        /* Smooth Scroll */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--black);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--gold);
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--gold-dark);
-        }
-
-        body.light-mode ::-webkit-scrollbar-track {
-            background: #f5f5f5;
         }
     </style>
-    <base target="_blank">
-    <base target="_blank">
 </head>
 
 <body>
-    <!-- Gradient Blobs -->
-    <div class="gradient-blob blob-1"></div>
-    <div class="gradient-blob blob-2"></div>
-
-    <!-- Particles Canvas -->
+    <!-- Background Elements -->
+    <div class="bg-glow"></div>
     <canvas id="particles-canvas"></canvas>
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="#">VS<span style="color: var(--white);">.</span></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                </ul>
+    <!-- Floating Navbar -->
+    <div class="navbar-wrapper">
+        <nav class="navbar navbar-expand-lg custom-nav">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">VS<span>.</span></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <i class="bi bi-list fs-1"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                            <a class="btn-custom-primary" href="#contact" style="padding: 8px 20px; font-size: 0.9rem;">
+                                Let's Talk
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </div>
 
     <!-- Hero Section -->
     <section id="home" class="hero-section">
-        <div class="container position-relative" style="z-index: 2;">
+        <div class="container">
             <div class="row align-items-center">
-                <div class="col-lg-7 hero-content">
-                    <h1 class="gold-text">VIJAYSIVAPRAKASH S</h1>
-                    <p class="subtitle typing-text" id="typing-text">Flutter Developer | Mobile App Developer</p>
-                    <p class="tagline">"Building Beautiful Mobile Experiences with Flutter"</p>
-                    <div class="hero-info">
-                        <p><i class="bi bi-geo-alt-fill"></i> Chennai, Tamil Nadu, India</p>
-                        <p><i class="bi bi-telephone-fill"></i> +91 9344263969</p>
-                        <p><i class="bi bi-envelope-fill"></i> vijaysivaprakash2003@gmail.com</p>
+                <div class="col-lg-7 reveal">
+                    <span class="section-subtitle">Hello, I'm</span>
+                    <h1 class="hero-title">Vijaysivaprakash S<br><span class="text-gradient">Flutter Developer</span></h1>
+                    <p class="hero-subtitle mt-3">
+                        Building beautiful, high-performance mobile experiences. Specializing in cross-platform development, smooth animations, and robust scalable architecture.
+                    </p>
+                    
+                    <div class="d-flex flex-wrap gap-3 hero-actions mt-4">
+                        <a href="#" class="btn-custom-primary" onclick="downloadResume(event)">
+                            <i class="bi bi-file-earmark-arrow-down"></i> Download Resume
+                        </a>
+                        <a href="#projects" class="btn-custom-secondary">
+                            <i class="bi bi-code-slash"></i> View Work
+                        </a>
                     </div>
-                    <div class="d-flex gap-3 flex-wrap">
-                        <a href="#" class="btn btn-gold" onclick="downloadResume()">
-                            <i class="bi bi-download me-2"></i>Download Resume
-                        </a>
-                        <a href="#projects" class="btn btn-outline-gold">
-                            <i class="bi bi-grid-3x3-gap-fill me-2"></i>View Projects
-                        </a>
-                        <a href="#contact" class="btn btn-outline-gold">
-                            <i class="bi bi-chat-dots-fill me-2"></i>Contact Me
-                        </a>
+                    
+                    <div class="d-flex flex-wrap gap-2 mt-5">
+                        <span class="badge-tech"><i class="bi bi-phone"></i> Flutter</span>
+                        <span class="badge-tech"><i class="bi bi-braces"></i> Dart</span>
+                        <span class="badge-tech"><i class="bi bi-fire"></i> Firebase</span>
+                        <span class="badge-tech"><i class="bi bi-apple"></i> iOS/Android</span>
                     </div>
                 </div>
-                <div class="col-lg-5 text-center mt-5 mt-lg-0">
-                    <div class="hero-img-container d-inline-block position-relative">
-                        <!-- ============================================ -->
-                        <!-- REPLACE THIS IMAGE URL WITH YOUR OWN PHOTO -->
-                        <!-- ============================================ -->
-                        <img src="https://iili.io/Cx8kHAB.jpg" alt="Vijaysivaprakash S" class="hero-profile-img"
-                            id="profileImage">
-                        <div class="profile-upload-hint">Replace with your photo</div>
-
-                        <i class="bi bi-phone floating-icon" style="top: -20px; left: 20px; animation-delay: 0s;"></i>
-                        <i class="bi bi-code-slash floating-icon"
-                            style="top: 50px; right: -10px; animation-delay: 1s;"></i>
-                        <i class="bi bi-fire floating-icon" style="bottom: 20px; left: 0; animation-delay: 2s;"></i>
-                        <i class="bi bi-android2 floating-icon"
-                            style="bottom: 60px; right: 10px; animation-delay: 0.5s;"></i>
+                
+                <div class="col-lg-5 reveal" style="transition-delay: 0.2s;">
+                    <div class="hero-image-wrapper">
+                        <!-- Profile Image -->
+                        <img src="https://iili.io/Cx8kHAB.jpg" alt="Vijaysivaprakash S" class="hero-image">
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-5">
-        <div class="container position-relative" style="z-index: 2;">
-            <h2 class="section-title gold-text reveal">About Me</h2>
-            <div class="row">
-                <div class="col-lg-8">
-                    <div class="glass-card about-card reveal">
-                        <p class="lead mb-4" style="color: var(--gray); line-height: 1.8;">
-                            Passionate Flutter Developer with experience in building scalable mobile applications,
-                            integrating REST APIs, implementing responsive UI/UX, and developing high-performance
-                            applications. Currently working at <strong style="color: var(--gold);">Halcyen Information
-                                Technology</strong> as a Flutter Developer,
-                            where I have successfully delivered enterprise-grade HR management solutions, matrimony
-                            platforms,
-                            and iOS monetization systems. Previously worked at <strong
-                                style="color: var(--gold);">Teanso Technology Private Limited</strong> as a Software
-                            Engineer.
-                            Skilled in Flutter, Dart, Firebase, REST APIs, SOAP APIs, SQL, RevenueCat, StoreKit, and
-                            modern application architecture.
-                        </p>
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <div class="about-highlight">
-                                    <i class="bi bi-calendar-check-fill me-2" style="color: var(--gold);"></i>
-                                    <strong>1.5+ Years Experience</strong>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="about-highlight">
-                                    <i class="bi bi-building-fill me-2" style="color: var(--gold);"></i>
-                                    <strong>Halcyen Information Technology</strong>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="about-highlight">
-                                    <i class="bi bi-phone-fill me-2" style="color: var(--gold);"></i>
-                                    <strong>Mobile Application Development</strong>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="about-highlight">
-                                    <i class="bi bi-hdd-network-fill me-2" style="color: var(--gold);"></i>
-                                    <strong>REST API Integration</strong>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="about-highlight">
-                                    <i class="bi bi-fire me-2" style="color: var(--gold);"></i>
-                                    <strong>Firebase Development</strong>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="about-highlight">
-                                    <i class="bi bi-palette-fill me-2" style="color: var(--gold);"></i>
-                                    <strong>UI/UX Implementation</strong>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="about-highlight">
-                                    <i class="bi bi-apple me-2" style="color: var(--gold);"></i>
-                                    <strong>iOS Deployment & IAP</strong>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <!-- Bento Box: About & Stats -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Overview</span>
+                <h2 class="section-title">About Me</h2>
             </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="py-5">
-        <div class="container position-relative" style="z-index: 2;">
-            <h2 class="section-title gold-text reveal">Skills</h2>
+            
             <div class="row g-4">
-                <div class="col-md-4 reveal">
-                    <div class="glass-card skill-card">
-                        <i class="bi bi-layers skill-icon"></i>
-                        <h4 class="skill-name">Frontend</h4>
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>Flutter</span>
-                                <span class="skill-percent">90%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="90"></div>
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>Dart</span>
-                                <span class="skill-percent">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="85"></div>
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>UI/UX Design</span>
-                                <span class="skill-percent">80%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="80"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>Responsive Design</span>
-                                <span class="skill-percent">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="85"></div>
-                            </div>
+                <!-- Main About Card -->
+                <div class="col-lg-8 reveal">
+                    <div class="modern-card bento-card d-flex flex-column justify-content-center">
+                        <h3 class="mb-3">Passionate Mobile Architect</h3>
+                        <p class="text-secondary mb-0" style="font-size: 1.1rem; line-height: 1.8;">
+                            I am an experienced Flutter Developer focused on building scalable mobile applications, integrating REST/SOAP APIs, and delivering highly responsive UI/UX. Currently working at <strong>Halcyen Information Technology</strong>, delivering enterprise-grade HR solutions and high-end matchmaking platforms. Previously engineered robust applications at <strong>Teanso Technology</strong>.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Experience Stat -->
+                <div class="col-lg-4 col-md-6 reveal" style="transition-delay: 0.1s;">
+                    <div class="modern-card bento-card text-center d-flex flex-column align-items-center justify-content-center">
+                        <div class="stat-number" data-target="1.5">0</div>
+                        <h4 class="text-gradient">Years Exp.</h4>
+                        <p class="text-secondary mb-0 small">Professional Development</p>
+                    </div>
+                </div>
+
+                <!-- Contact/Location Card -->
+                <div class="col-lg-4 col-md-6 reveal" style="transition-delay: 0.2s;">
+                    <div class="modern-card bento-card">
+                        <div class="bento-icon"><i class="bi bi-geo-alt"></i></div>
+                        <h4>Based In</h4>
+                        <p class="text-secondary mb-3">Chennai, Tamil Nadu, India</p>
+                        
+                        <div class="d-flex flex-column gap-2 mt-auto">
+                            <a href="mailto:vijaysivaprakash2003@gmail.com" class="text-decoration-none text-secondary hover-primary"><i class="bi bi-envelope me-2"></i>Email Me</a>
+                            <a href="tel:+919344263969" class="text-decoration-none text-secondary hover-primary"><i class="bi bi-telephone me-2"></i>+91 9344263969</a>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4 reveal">
-                    <div class="glass-card skill-card">
-                        <i class="bi bi-server skill-icon"></i>
-                        <h4 class="skill-name">Backend</h4>
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>Firebase</span>
-                                <span class="skill-percent">85%</span>
+
+                <!-- Skills Area inside Bento -->
+                <div class="col-lg-8 reveal" style="transition-delay: 0.3s;">
+                    <div class="modern-card bento-card">
+                        <h4 class="mb-4">Technical Arsenal</h4>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <h6 class="text-gradient mb-3">Frontend & Core</h6>
+                                <div class="d-flex flex-column gap-2">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-secondary">Flutter & Dart</span> <span class="badge-tech border-0 bg-transparent p-0">Expert</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-secondary">UI/UX & Responsive</span> <span class="badge-tech border-0 bg-transparent p-0">Advanced</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-secondary">State Mgmt (Bloc)</span> <span class="badge-tech border-0 bg-transparent p-0">Advanced</span>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="85"></div>
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>REST APIs</span>
-                                <span class="skill-percent">90%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="90"></div>
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>SOAP APIs</span>
-                                <span class="skill-percent">80%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="80"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>JSON / XML</span>
-                                <span class="skill-percent">90%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="90"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 reveal">
-                    <div class="glass-card skill-card">
-                        <i class="bi bi-tools skill-icon"></i>
-                        <h4 class="skill-name">Tools & Platforms</h4>
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>Android Studio</span>
-                                <span class="skill-percent">90%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="90"></div>
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>VS Code</span>
-                                <span class="skill-percent">95%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="95"></div>
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>Xcode / iOS Deploy</span>
-                                <span class="skill-percent">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="85"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>Git & GitHub</span>
-                                <span class="skill-percent">80%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="80"></div>
+                            <div class="col-md-6">
+                                <h6 class="text-gradient mb-3">Backend & Infrastructure</h6>
+                                <div class="d-flex flex-column gap-2">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-secondary">REST / SOAP APIs</span> <span class="badge-tech border-0 bg-transparent p-0">Expert</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-secondary">Firebase / SQL</span> <span class="badge-tech border-0 bg-transparent p-0">Advanced</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-secondary">iOS Deploy & IAP</span> <span class="badge-tech border-0 bg-transparent p-0">Advanced</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1188,451 +677,194 @@
     </section>
 
     <!-- Experience Section -->
-    <section id="experience" class="py-5">
-        <div class="container position-relative" style="z-index: 2;">
-            <h2 class="section-title gold-text reveal">Professional Experience</h2>
+    <section id="experience">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Career Path</span>
+                <h2 class="section-title">Professional Experience</h2>
+            </div>
+            
             <div class="row">
-                <div class="col-lg-10">
-                    <div class="timeline">
-                        <!-- Company 2: Halcyen Information Technology -->
-                        <div class="glass-card timeline-item reveal">
-                            <div class="timeline-dot"></div>
-                            <span class="timeline-date">October 16, 2025 – Present</span>
-                            <h4 class="timeline-title">Flutter Developer</h4>
-                            <p class="timeline-company">Halcyen Information Technology</p>
-                            <ul class="timeline-list">
-                                <li>Developed <strong>G-HRM</strong> — Human Resources Management Application with SOAP
-                                    API integration, Leave Application Forms, Petty Cash Entries, and Auditor Approval
-                                    Modules</li>
-                                <li>Built <strong>Shree Devarayan Matrimony</strong> — Matchmaking platform with
-                                    advanced profile management, interest requests, image upload, and privacy policy
-                                    integration</li>
-                                <li>Implemented <strong>iOS In-App Purchases</strong> with RevenueCat for Gold, Diamond
-                                    & Elite premium tiers using auto-renewable subscriptions</li>
-                                <li>Managed end-to-end iOS deployment pipeline from Xcode archiving to App Store Connect
-                                    submission</li>
-                                <li>Integrated StoreKit with purchases_flutter SDK for secure receipt validation</li>
-                                <li>Conducted pre-launch testing via Apple Sandbox accounts and TestFlight</li>
-                                <li>Handled certificates, provisioning profiles, and app metadata for successful App
-                                    Store launch</li>
-                            </ul>
-                        </div>
-
-                        <!-- Company 1: Teanso Technology -->
-                        <div class="glass-card timeline-item reveal">
-                            <div class="timeline-dot"></div>
-                            <span class="timeline-date">June 2024 – October 15, 2025</span>
-                            <h4 class="timeline-title">Software Engineer</h4>
-                            <p class="timeline-company">TEANSO TECHNOLOGY PRIVATE LIMITED</p>
-                            <ul class="timeline-list">
-                                <li>Developing responsive Flutter applications</li>
-                                <li>Debugging and optimizing performance</li>
-                                <li>API integration (REST & SOAP)</li>
-                                <li>Feature implementation</li>
-                                <li>Testing and deployment support</li>
-                                <li>iOS App Store deployment & In-App Purchase integration</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Featured Projects Section -->
-    <section id="projects" class="py-5">
-        <div class="container position-relative" style="z-index: 2;">
-            <h2 class="section-title gold-text reveal">Featured Projects</h2>
-
-            <!-- G-HRM Project -->
-            <div class="row g-4 mb-5">
-                <div class="col-12 reveal">
-                    <div class="glass-card project-card">
-                        <div class="row align-items-center">
-                            <div class="col-lg-5">
-                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=350&fit=crop"
-                                    alt="G-HRM Application">
-                            </div>
-                            <div class="col-lg-7">
-                                <h3 class="project-title">G-HRM</h3>
-                                <p class="project-type">Human Resources Management Application</p>
-                                <p style="color: var(--gray); font-size: 0.95rem; line-height: 1.7;">
-                                    A comprehensive mobile application designed to streamline internal human resources
-                                    tasks,
-                                    empowering employees and management to handle day-to-day administrative requests
-                                    efficiently
-                                    from their mobile devices.
-                                </p>
-
-                                <div class="project-detail-card">
-                                    <h6><i class="bi bi-check-circle-fill me-2"></i>Core Feature Development</h6>
-                                    <ul>
-                                        <li>Designed and engineered user interfaces for critical HR modules using
-                                            Flutter</li>
-                                        <li>Built seamless Leave Application Forms with validation and workflow</li>
-                                        <li>Created Petty Cash Entries module for financial tracking</li>
-                                        <li>Developed secure Auditor Approval Modules for management workflows</li>
-                                    </ul>
-                                </div>
-
-                                <div class="project-detail-card">
-                                    <h6><i class="bi bi-hdd-network-fill me-2"></i>SOAP API Integration</h6>
-                                    <ul>
-                                        <li>Spearheaded integration of SOAP API functions to connect mobile app with
-                                            backend servers</li>
-                                        <li>Successfully parsed XML payloads and mapped data to mobile UI</li>
-                                        <li>Ensured reliable, secure data transmission for sensitive HR records</li>
-                                    </ul>
-                                </div>
-
-                                <div class="project-detail-card">
-                                    <h6><i class="bi bi-phone-fill me-2"></i>Cross-Platform Architecture</h6>
-                                    <ul>
-                                        <li>Leveraged Flutter framework for consistent performance across devices</li>
-                                        <li>Focused on efficient state management and smooth UI/UX for corporate users
-                                        </li>
-                                    </ul>
-                                </div>
-
-                                <div class="project-detail-card">
-                                    <h6><i class="bi bi-gear-fill me-2"></i>Workflow Optimization</h6>
-                                    <ul>
-                                        <li>Translated complex HR and accounting approval chains into intuitive mobile
-                                            screens</li>
-                                        <li>Reduced friction in daily administrative operations</li>
-                                    </ul>
-                                </div>
-
-                                <div class="project-tech mt-4">
-                                    <span class="tech-badge">Flutter</span>
-                                    <span class="tech-badge">Dart</span>
-                                    <span class="tech-badge">SOAP API</span>
-                                    <span class="tech-badge">XML Parsing</span>
-                                    <span class="tech-badge">Responsive UI</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Shree Devarayan Matrimony Project -->
-            <div class="row g-4 mb-5">
-                <div class="col-12 reveal">
-                    <div class="glass-card project-card">
-                        <div class="row align-items-center">
-                            <div class="col-lg-5 order-lg-2">
-                                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=600&h=350&fit=crop"
-                                    alt="Shree Devarayan Matrimony">
-                            </div>
-                            <div class="col-lg-7 order-lg-1">
-                                <h3 class="project-title">Shree Devarayan Matrimony</h3>
-                                <p class="project-type">Matrimony & Matchmaking Platform</p>
-                                <p style="color: var(--gray); font-size: 0.95rem; line-height: 1.7;">
-                                    A mobile platform designed to facilitate matchmaking and connect users,
-                                    requiring secure profile management and seamless interactive workflows.
-                                </p>
-
-                                <div class="project-detail-card">
-                                    <h6><i class="bi bi-person-fill me-2"></i>Advanced Profile Management</h6>
-                                    <ul>
-                                        <li>Engineered comprehensive Edit Profile screen with complex form state
-                                            management</li>
-                                        <li>Built custom UI logic for users to upload and manage multiple images</li>
-                                        <li>Integrated profile verification steps for authenticity</li>
-                                    </ul>
-                                </div>
-
-                                <div class="project-detail-card">
-                                    <h6><i class="bi bi-bell-fill me-2"></i>Interactive User Notifications</h6>
-                                    <ul>
-                                        <li>Developed interface and actions for Interest Requests</li>
-                                        <li>Enabled users to smoothly review, accept, or decline connection invitations
-                                            directly from their feed</li>
-                                    </ul>
-                                </div>
-
-                                <div class="project-detail-card">
-                                    <h6><i class="bi bi-layout-wtf me-2"></i>Responsive UI Construction</h6>
-                                    <ul>
-                                        <li>Built and optimized various responsive screens across the application</li>
-                                        <li>Ensured consistent and polished user experience across different screen
-                                            sizes and devices</li>
-                                    </ul>
-                                </div>
-
-                                <div class="project-detail-card">
-                                    <h6><i class="bi bi-shield-check me-2"></i>Onboarding & Policy Integration</h6>
-                                    <ul>
-                                        <li>Designed the Privacy Policy screen with legal compliance</li>
-                                        <li>Integrated referral code input feature directly into the UI structure</li>
-                                    </ul>
-                                </div>
-
-                                <div class="project-tech mt-4">
-                                    <span class="tech-badge">Flutter</span>
-                                    <span class="tech-badge">Dart</span>
-                                    <span class="tech-badge">State Management</span>
-                                    <span class="tech-badge">Image Handling</span>
-                                    <span class="tech-badge">Responsive Design</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- iOS Deployment & IAP Project -->
-            <div class="row g-4 mb-5">
-                <div class="col-12 reveal">
-                    <div class="glass-card project-card">
-                        <div class="row align-items-center">
-                            <div class="col-lg-5">
-                                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=350&fit=crop"
-                                    alt="iOS Deployment">
-                            </div>
-                            <div class="col-lg-7">
-                                <h3 class="project-title">iOS Deployment & In-App Purchases</h3>
-                                <p class="project-type">App Store Monetization & Release Pipeline</p>
-                                <p style="color: var(--gray); font-size: 0.95rem; line-height: 1.7;">
-                                    Complete iOS deployment pipeline with auto-renewable subscriptions,
-                                    RevenueCat integration, and App Store compliance.
-                                </p>
-
-                                <div class="project-detail-card">
-                                    <h6><i class="bi bi-currency-dollar me-2"></i>App Store Monetization</h6>
-                                    <ul>
-                                        <li>Architected and deployed auto-renewable subscriptions for iOS</li>
-                                        <li>Managed Gold, Diamond, and Elite premium tiers utilizing RevenueCat</li>
-                                        <li>Configured digital products, entitlements, and offerings in App Store
-                                            Connect</li>
-                                    </ul>
-                                </div>
-
-                                <div class="project-detail-card">
-                                    <h6><i class="bi bi-cart-check-fill me-2"></i>IAP Infrastructure</h6>
-                                    <ul>
-                                        <li>Integrated digital products with mobile frontend using purchases_flutter SDK
-                                        </li>
-                                        <li>Bypassed complex custom backend validation through RevenueCat</li>
-                                        <li>Implemented secure receipt validation with Apple's servers</li>
-                                    </ul>
-                                </div>
-
-                                <div class="project-detail-card">
-                                    <h6><i class="bi bi-bug-fill me-2"></i>Testing & Compliance</h6>
-                                    <ul>
-                                        <li>Conducted rigorous pre-launch testing using Apple Sandbox accounts</li>
-                                        <li>Used TestFlight for beta testing and transaction flow validation</li>
-                                        <li>Ensured compliance with strict App Store review guidelines</li>
-                                    </ul>
-                                </div>
-
-                                <div class="project-detail-card">
-                                    <h6><i class="bi bi-rocket-takeoff-fill me-2"></i>End-to-End iOS Deployment</h6>
-                                    <ul>
-                                        <li>Managed iOS release pipeline from Xcode archiving to App Store Connect
-                                            submission</li>
-                                        <li>Handled certificates, provisioning profiles, and app metadata</li>
-                                        <li>Achieved successful public launch on the App Store</li>
-                                    </ul>
-                                </div>
-
-                                <div class="project-detail-card">
-                                    <h6><i class="bi bi-diagram-3-fill me-2"></i>Technical Architecture</h6>
-                                    <ul>
-                                        <li><strong>Store Configuration:</strong> Defined digital products in App Store
-                                            Connect with App-Specific Shared Secret</li>
-                                        <li><strong>RevenueCat Integration:</strong> Linked App Store Connect to
-                                            RevenueCat as single source of truth for subscriptions</li>
-                                        <li><strong>Flutter SDK:</strong> Used purchases_flutter SDK to fetch pricing
-                                            packages and prompt StoreKit</li>
-                                        <li><strong>Validation:</strong> RevenueCat validates encrypted receipts
-                                            directly with Apple's servers and unlocks entitlements</li>
-                                    </ul>
-                                </div>
-
-                                <div class="project-tech mt-4">
-                                    <span class="tech-badge">Flutter</span>
-                                    <span class="tech-badge">iOS</span>
-                                    <span class="tech-badge">RevenueCat</span>
-                                    <span class="tech-badge">StoreKit</span>
-                                    <span class="tech-badge">Xcode</span>
-                                    <span class="tech-badge">TestFlight</span>
-                                    <span class="tech-badge">App Store Connect</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- MedizinHub Project -->
-            <div class="row g-4 mb-5">
-                <div class="col-lg-6 reveal">
-                    <div class="glass-card project-card">
-                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=300&fit=crop"
-                            alt="MedizinHub">
-                        <h3 class="project-title">MedizinHub</h3>
-                        <p class="project-type">Healthcare E-Commerce Application</p>
-                        <ul class="project-features">
-                            <li>Health Packages</li>
-                            <li>Lab Cart</li>
-                            <li>Patient Management</li>
-                            <li>REST API Integration</li>
-                            <li>Bloc State Management</li>
-                            <li>Responsive UI</li>
-                        </ul>
-                        <div class="project-tech">
-                            <span class="tech-badge">Flutter</span>
-                            <span class="tech-badge">Firebase</span>
-                            <span class="tech-badge">REST API</span>
-                            <span class="tech-badge">Bloc</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6 reveal">
-                    <div class="glass-card project-card">
-                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&h=300&fit=crop"
-                            alt="My Prop AI">
-                        <h3 class="project-title">My Prop AI</h3>
-                        <p class="project-type">Real Estate Application</p>
-                        <ul class="project-features">
-                            <li>Property Listings</li>
-                            <li>Location Services</li>
-                            <li>Image Gallery</li>
-                            <li>Responsive Design</li>
-                            <li>Bug Fixing & Optimization</li>
-                        </ul>
-                        <div class="project-tech">
-                            <span class="tech-badge">Flutter</span>
-                            <span class="tech-badge">API Integration</span>
-                            <span class="tech-badge">Google Maps</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <h3 class="mt-5 mb-4 gold-text reveal" style="font-family: 'Playfair Display', serif;">Mini Projects</h3>
-            <div class="row g-4">
-                <div class="col-md-4 reveal">
-                    <div class="glass-card mini-project-card">
-                        <i class="bi bi-telephone-fill mini-project-icon"></i>
-                        <h5 class="mini-project-title">Call Log Application</h5>
-                        <p class="mini-project-desc">Call History Management, REST API Integration, Pagination,
-                            Responsive UI</p>
-                    </div>
-                </div>
-                <div class="col-md-4 reveal">
-                    <div class="glass-card mini-project-card">
-                        <i class="bi bi-cloud-sun-fill mini-project-icon"></i>
-                        <h5 class="mini-project-title">Weather Forecasting App</h5>
-                        <p class="mini-project-desc">Real-Time Weather Data, Geolocation, Dynamic Forecast UI, REST API
-                        </p>
-                    </div>
-                </div>
-                <div class="col-md-4 reveal">
-                    <div class="glass-card mini-project-card">
-                        <i class="bi bi-person-workspace mini-project-icon"></i>
-                        <h5 class="mini-project-title">Portfolio Application</h5>
-                        <p class="mini-project-desc">Personal Portfolio, Responsive Design, Editable Content, Clean
-                            Architecture</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- 
-    Education Section
-    <section id="education" class="py-5">
-        <div class="container position-relative" style="z-index: 2;">
-            <h2 class="section-title gold-text reveal">Education</h2>
-            <div class="row">
-                <div class="col-lg-8">
-                    <div class="glass-card education-card reveal">
-                        <div class="timeline">
-                            <div class="timeline-item" style="opacity: 1; transform: none;">
+                <div class="col-lg-10 mx-auto">
+                    <div class="modern-card reveal">
+                        <div class="timeline-container">
+                            
+                            <!-- Current Role -->
+                            <div class="timeline-item reveal">
                                 <div class="timeline-dot"></div>
-                                <span class="timeline-date">November 2020 – April 2024</span>
-                                <h4 class="edu-institution">K S Rangasamy College of Technology</h4>
-                                <p class="edu-degree">Bachelor of Engineering</p>
-                                <p class="edu-branch">Electronics and Communication Engineering</p>
-                                <span class="edu-cgpa">CGPA: 7.52</span>
+                                <span class="timeline-date">October 2025 – Present</span>
+                                <h3 class="mb-1">Flutter Developer</h3>
+                                <h6 class="text-secondary mb-3"><i class="bi bi-building me-2"></i>Halcyen Information Technology</h6>
+                                
+                                <ul class="timeline-list">
+                                    <li>Developed <strong>G-HRM</strong> — Built Leave Application Forms, Petty Cash Entries, and Auditor Approval Modules integrated via SOAP APIs.</li>
+                                    <li>Architected <strong>Shree Devarayan Matrimony</strong> — Advanced profile management, interest requests, and seamless image uploads.</li>
+                                    <li>Engineered <strong>iOS In-App Purchases</strong> using RevenueCat for premium tiers (Gold, Diamond, Elite).</li>
+                                    <li>Managed full iOS deployment pipeline: Xcode archiving, TestFlight, and App Store Connect submissions.</li>
+                                </ul>
+                                <div class="d-flex flex-wrap gap-2 mt-3">
+                                    <span class="badge-tech">SOAP API</span>
+                                    <span class="badge-tech">RevenueCat</span>
+                                    <span class="badge-tech">App Store</span>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> -->
 
-    <!-- Stats Section -->
-    <section class="py-5">
-        <div class="container position-relative" style="z-index: 2;">
-            <div class="row g-4">
-                <div class="col-6 col-md-3 reveal">
-                    <div class="glass-card stat-card">
-                        <div class="stat-number" data-target="10">0</div>
-                        <p class="stat-label">Projects Completed</p>
-                    </div>
-                </div>
-                <div class="col-6 col-md-3 reveal">
-                    <div class="glass-card stat-card">
-                        <div class="stat-number" data-target="2">0</div>
-                        <p class="stat-label">Years Experience</p>
-                    </div>
-                </div>
-                <div class="col-6 col-md-3 reveal">
-                    <div class="glass-card stat-card">
-                        <div class="stat-number" data-target="5">0</div>
-                        <p class="stat-label">Flutter Apps</p>
-                    </div>
-                </div>
-                <div class="col-6 col-md-3 reveal">
-                    <div class="glass-card stat-card">
-                        <div class="stat-number" data-target="100">0</div>
-                        <p class="stat-label">% Client Satisfaction</p>
+                            <!-- Previous Role -->
+                            <div class="timeline-item reveal mb-0">
+                                <div class="timeline-dot"></div>
+                                <span class="timeline-date">June 2024 – October 2025</span>
+                                <h3 class="mb-1">Software Engineer</h3>
+                                <h6 class="text-secondary mb-3"><i class="bi bi-building me-2"></i>Teanso Technology Private Limited</h6>
+                                
+                                <ul class="timeline-list">
+                                    <li>Developed highly responsive, performant cross-platform Flutter applications.</li>
+                                    <li>Executed deep API integrations (REST & SOAP) handling complex data structures.</li>
+                                    <li>Actively debugged, optimized performance, and handled end-to-end testing protocols.</li>
+                                    <li>Assisted in iOS App Store deployments and initial In-App Purchase integrations.</li>
+                                </ul>
+                            </div>
+
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-5">
-        <div class="container position-relative" style="z-index: 2;">
-            <h2 class="section-title gold-text reveal">Get In Touch</h2>
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-header reveal text-center">
+                <span class="section-subtitle">Portfolio</span>
+                <h2 class="section-title">Featured Projects</h2>
+            </div>
+
             <div class="row g-4">
-                <div class="col-md-4 reveal">
-                    <div class="glass-card contact-card">
-                        <i class="bi bi-telephone-fill contact-icon"></i>
-                        <h5 class="contact-label">Phone</h5>
-                        <a href="tel:+919344263969" class="contact-value">+91 9344263969</a>
+                <!-- Project 1 -->
+                <div class="col-lg-6 reveal">
+                    <div class="modern-card d-flex flex-column h-100">
+                        <div class="project-image-container">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=450&fit=crop" alt="G-HRM Application">
+                        </div>
+                        <h3 class="mb-1">G-HRM</h3>
+                        <p class="text-gradient fw-bold mb-3 small">Enterprise Management</p>
+                        <p class="text-secondary flex-grow-1">
+                            A comprehensive mobile HR solution streamlining administrative requests. Features include custom Leave Forms, Petty Cash flows, and secure Management Approval modules strictly bound to a SOAP API backend.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top border-secondary-subtle">
+                            <span class="badge-tech">Flutter</span>
+                            <span class="badge-tech">SOAP</span>
+                            <span class="badge-tech">XML Parsing</span>
+                        </div>
                     </div>
                 </div>
-                <div class="col-md-4 reveal">
-                    <div class="glass-card contact-card">
-                        <i class="bi bi-envelope-fill contact-icon"></i>
-                        <h5 class="contact-label">Email</h5>
-                        <a href="mailto:vijaysivaprakash2003@gmail.com"
-                            class="contact-value">vijaysivaprakash2003@gmail.com</a>
+
+                <!-- Project 2 -->
+                <div class="col-lg-6 reveal" style="transition-delay: 0.1s;">
+                    <div class="modern-card d-flex flex-column h-100">
+                        <div class="project-image-container">
+                            <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=800&h=450&fit=crop" alt="Shree Devarayan Matrimony">
+                        </div>
+                        <h3 class="mb-1">Shree Devarayan Matrimony</h3>
+                        <p class="text-gradient fw-bold mb-3 small">Social / Matchmaking</p>
+                        <p class="text-secondary flex-grow-1">
+                            An interactive matchmaking platform requiring secure multi-image profile management, interactive feed components (Interest Requests), and highly refined responsive UI components.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top border-secondary-subtle">
+                            <span class="badge-tech">Flutter</span>
+                            <span class="badge-tech">State Management</span>
+                            <span class="badge-tech">REST API</span>
+                        </div>
                     </div>
                 </div>
-                <div class="col-md-4 reveal">
-                    <div class="glass-card contact-card">
-                        <i class="bi bi-geo-alt-fill contact-icon"></i>
-                        <h5 class="contact-label">Location</h5>
-                        <span class="contact-value">Chennai, Tamil Nadu, India</span>
+
+                <!-- Project 3 -->
+                <div class="col-lg-6 reveal">
+                    <div class="modern-card d-flex flex-column h-100">
+                        <div class="project-image-container">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=450&fit=crop" alt="iOS Deployment">
+                        </div>
+                        <h3 class="mb-1">iOS Monetization & Pipeline</h3>
+                        <p class="text-gradient fw-bold mb-3 small">Infrastructure / E-commerce</p>
+                        <p class="text-secondary flex-grow-1">
+                            Built robust auto-renewable subscriptions using RevenueCat. Bypassed complex custom backend logic by using RevenueCat for direct Apple server receipt validation and entitlement unlocking.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top border-secondary-subtle">
+                            <span class="badge-tech">RevenueCat</span>
+                            <span class="badge-tech">StoreKit</span>
+                            <span class="badge-tech">TestFlight</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 (MedizinHub) -->
+                <div class="col-lg-6 reveal" style="transition-delay: 0.1s;">
+                    <div class="modern-card d-flex flex-column h-100">
+                        <div class="project-image-container">
+                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=450&fit=crop" alt="MedizinHub">
+                        </div>
+                        <h3 class="mb-1">MedizinHub</h3>
+                        <p class="text-gradient fw-bold mb-3 small">Healthcare E-Commerce</p>
+                        <p class="text-secondary flex-grow-1">
+                            A robust healthcare app providing health packages, a lab cart system, and patient management. Highly optimized using Bloc architecture for predictable state management across complex flows.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top border-secondary-subtle">
+                            <span class="badge-tech">Bloc</span>
+                            <span class="badge-tech">Firebase</span>
+                            <span class="badge-tech">REST API</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 (My Prop AI) -->
+                <div class="col-lg-6 reveal" style="transition-delay: 0.2s;">
+                    <div class="modern-card d-flex flex-column h-100">
+                        <div class="project-image-container">
+                            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=450&fit=crop" alt="My Prop AI">
+                        </div>
+                        <h3 class="mb-1">My Prop AI</h3>
+                        <p class="text-gradient fw-bold mb-3 small">Real Estate Application</p>
+                        <div class="text-secondary flex-grow-1">
+                            <ul class="list-unstyled mb-0 d-flex flex-column gap-2" style="font-size: 0.95rem;">
+                                <li><i class="bi bi-check-lg me-2" style="color: var(--accent-main);"></i>Property Listings</li>
+                                <li><i class="bi bi-check-lg me-2" style="color: var(--accent-main);"></i>Location Services</li>
+                                <li><i class="bi bi-check-lg me-2" style="color: var(--accent-main);"></i>Image Gallery</li>
+                                <li><i class="bi bi-check-lg me-2" style="color: var(--accent-main);"></i>Responsive Design</li>
+                                <li><i class="bi bi-check-lg me-2" style="color: var(--accent-main);"></i>Bug Fixing & Optimization</li>
+                            </ul>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top border-secondary-subtle">
+                            <span class="badge-tech">Flutter</span>
+                            <span class="badge-tech">API Integration</span>
+                            <span class="badge-tech">Google Maps</span>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="social-links reveal">
-                <a href="https://www.linkedin.com/in/vijaysivaprakash-s-8152b5292" class="social-link"
-                    title="LinkedIn"><i class="bi bi-linkedin"></i></a>
-                <a href="https://github.com/VIJAY2003-DEVELOPER" class="social-link" title="GitHub"><i
-                        class="bi bi-github"></i></a>
-                <a href="https://www.instagram.com/itx.__vijay_?igsh=MWQ1Y281ZzYzaWFoZQ==" class="social-link"
-                    title="Instagram"><i class="bi bi-instagram"></i></a>
+
+            <!-- Mini Projects -->
+            <div class="row g-4 mt-2">
+                <div class="col-md-4 reveal">
+                    <div class="modern-card text-center p-4">
+                        <i class="bi bi-telephone-fill fs-2 text-gradient mb-3 d-block"></i>
+                        <h5>Call Log App</h5>
+                        <p class="text-secondary small mb-0">History Management, API Integration & Pagination.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal" style="transition-delay: 0.1s;">
+                    <div class="modern-card text-center p-4">
+                        <i class="bi bi-cloud-sun-fill fs-2 text-gradient mb-3 d-block"></i>
+                        <h5>Weather App</h5>
+                        <p class="text-secondary small mb-0">Real-Time Data, Geolocation & Dynamic UI.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal" style="transition-delay: 0.2s;">
+                    <div class="modern-card text-center p-4">
+                        <i class="bi bi-check2-square fs-2 text-gradient mb-3 d-block"></i>
+                        <h5>Task Manager</h5>
+                        <p class="text-secondary small mb-0">Local Storage, State Management & Clean UI.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -1640,94 +872,36 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>Designed & Developed by <span class="gold-text">Vijaysivaprakash S</span></p>
-            <p class="mt-2" style="font-size: 0.85rem;">© 2024 All Rights Reserved</p>
+            <div class="d-flex justify-content-center gap-4 mb-4">
+                <a href="https://www.linkedin.com/in/vijaysivaprakash-s-8152b5292" target="_blank" class="text-secondary hover-primary fs-4 transition-smooth"><i class="bi bi-linkedin"></i></a>
+                <a href="https://github.com/VIJAY2003-DEVELOPER" target="_blank" class="text-secondary hover-primary fs-4 transition-smooth"><i class="bi bi-github"></i></a>
+                <a href="https://www.instagram.com/itx.__vijay_?igsh=MWQ1Y281ZzYzaWFoZQ==" target="_blank" class="text-secondary hover-primary fs-4 transition-smooth"><i class="bi bi-instagram"></i></a>
+            </div>
+            <h4 class="mb-1">Vijaysivaprakash S</h4>
+            <p class="text-secondary small mb-0">© 2024 Flutter Developer. All Rights Reserved.</p>
         </div>
     </footer>
 
     <!-- Theme Toggle -->
-    <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
-        <i class="bi bi-sun-fill" id="themeIcon"></i>
+    <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
     </button>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // ========== PARTICLES SYSTEM ==========
-        const canvas = document.getElementById('particles-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        const isLightMode = () => document.body.classList.contains('light-mode');
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 0.5;
-                this.speedX = (Math.random() - 0.5) * 0.5;
-                this.speedY = (Math.random() - 0.5) * 0.5;
-                this.opacity = Math.random() * 0.5 + 0.1;
+        // ========== THEME TOGGLE ==========
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            if (document.body.classList.contains('light-mode')) {
+                themeIcon.classList.replace('bi-moon-stars-fill', 'bi-sun-fill');
+            } else {
+                themeIcon.classList.replace('bi-sun-fill', 'bi-moon-stars-fill');
             }
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                if (this.x > canvas.width) this.x = 0;
-                if (this.x < 0) this.x = canvas.width;
-                if (this.y > canvas.height) this.y = 0;
-                if (this.y < 0) this.y = canvas.height;
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = isLightMode()
-                    ? `rgba(212, 175, 55, ${this.opacity})`
-                    : `rgba(212, 175, 55, ${this.opacity})`;
-                ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            const particleCount = Math.min(window.innerWidth / 10, 100);
-            for (let i = 0; i < particleCount; i++) {
-                particles.push(new Particle());
-            }
-        }
-        initParticles();
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
-            // Draw connections
-            for (let i = 0; i < particles.length; i++) {
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 120) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = isLightMode()
-                            ? `rgba(212, 175, 55, ${0.1 * (1 - dist / 120)})`
-                            : `rgba(212, 175, 55, ${0.15 * (1 - dist / 120)})`;
-                        ctx.lineWidth = 0.5;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
+            updateParticleColor();
+        });
 
         // ========== SCROLL REVEAL ==========
         const revealElements = document.querySelectorAll('.reveal');
@@ -1735,109 +909,51 @@
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
+                    // Optional: Unobserve after revealing
+                    // revealObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.1 });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+        
         revealElements.forEach(el => revealObserver.observe(el));
 
-        // ========== TIMELINE REVEAL ==========
-        const timelineItems = document.querySelectorAll('.timeline-item');
-        const timelineObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.2 });
-        timelineItems.forEach(item => timelineObserver.observe(item));
-
-        // ========== SKILL BARS ANIMATION ==========
-        const skillBars = document.querySelectorAll('.skill-progress');
-        const skillObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const width = entry.target.getAttribute('data-width');
-                    entry.target.style.width = width + '%';
-                }
-            });
-        }, { threshold: 0.5 });
-        skillBars.forEach(bar => skillObserver.observe(bar));
-
-        // ========== COUNTER ANIMATION ==========
+        // ========== NUMBER COUNTER ==========
         const statNumbers = document.querySelectorAll('.stat-number');
         const counterObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    const target = parseInt(entry.target.getAttribute('data-target'));
+                    const targetStr = entry.target.getAttribute('data-target');
+                    const target = parseFloat(targetStr);
+                    const isDecimal = targetStr.includes('.');
+                    
                     let current = 0;
-                    const increment = target / 50;
+                    const steps = 40;
+                    const increment = target / steps;
+                    
                     const timer = setInterval(() => {
                         current += increment;
                         if (current >= target) {
-                            entry.target.textContent = target + (target === 100 ? '%' : '+');
+                            entry.target.textContent = targetStr + '+';
                             clearInterval(timer);
                         } else {
-                            entry.target.textContent = Math.floor(current) + (target === 100 ? '%' : '+');
+                            entry.target.textContent = isDecimal ? current.toFixed(1) + '+' : Math.floor(current) + '+';
                         }
-                    }, 30);
+                    }, 40);
                     counterObserver.unobserve(entry.target);
                 }
             });
         }, { threshold: 0.5 });
         statNumbers.forEach(num => counterObserver.observe(num));
 
-        // ========== TYPING EFFECT ==========
-        const typingText = document.getElementById('typing-text');
-        const text = typingText.textContent;
-        typingText.textContent = '';
-        let charIndex = 0;
-        function typeWriter() {
-            if (charIndex < text.length) {
-                typingText.textContent += text.charAt(charIndex);
-                charIndex++;
-                setTimeout(typeWriter, 80);
-            }
-        }
-        setTimeout(typeWriter, 500);
-
-        // ========== THEME TOGGLE ==========
-        const themeToggle = document.getElementById('themeToggle');
-        const themeIcon = document.getElementById('themeIcon');
-        themeToggle.addEventListener('click', () => {
-            document.body.classList.toggle('light-mode');
-            if (document.body.classList.contains('light-mode')) {
-                themeIcon.classList.remove('bi-sun-fill');
-                themeIcon.classList.add('bi-moon-fill');
-            } else {
-                themeIcon.classList.remove('bi-moon-fill');
-                themeIcon.classList.add('bi-sun-fill');
-            }
-        });
-
-        // ========== NAVBAR SCROLL EFFECT ==========
-        const navbar = document.querySelector('.navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.style.background = isLightMode()
-                    ? 'rgba(255,255,255,0.95) !important'
-                    : 'rgba(10,10,10,0.95) !important';
-                navbar.style.boxShadow = '0 5px 30px rgba(0,0,0,0.1)';
-            } else {
-                navbar.style.background = isLightMode()
-                    ? 'rgba(255,255,255,0.85) !important'
-                    : 'rgba(10,10,10,0.85) !important';
-                navbar.style.boxShadow = 'none';
-            }
-        });
-
         // ========== ACTIVE NAV LINK ==========
         const sections = document.querySelectorAll('section[id]');
         const navLinks = document.querySelectorAll('.nav-link');
+        
         window.addEventListener('scroll', () => {
             let current = '';
             sections.forEach(section => {
-                const sectionTop = section.offsetTop - 100;
-                if (window.scrollY >= sectionTop) {
+                const sectionTop = section.offsetTop - 200;
+                if (pageYOffset >= sectionTop) {
                     current = section.getAttribute('id');
                 }
             });
@@ -1849,29 +965,73 @@
             });
         });
 
-        // ========== DOWNLOAD RESUME ==========
-        function downloadResume() {
-            alert('Resume download functionality - Please add your resume PDF link here!');
-            // In production, use: window.open('path/to/resume.pdf', '_blank');
+        // ========== SUBTLE PARTICLES ==========
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let particleColor = 'rgba(56, 189, 248, 0.3)'; // Default dark mode blue
+
+        function updateParticleColor() {
+            particleColor = document.body.classList.contains('light-mode') 
+                ? 'rgba(2, 132, 199, 0.2)' 
+                : 'rgba(56, 189, 248, 0.3)';
         }
 
-        // ========== SMOOTH SCROLL FOR ANCHOR LINKS ==========
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
 
-        // ========== PROFILE IMAGE CHANGE HINT ==========
-        const profileImg = document.getElementById('profileImage');
-        profileImg.addEventListener('click', () => {
-            alert('To add your photo:\n1. Replace the src attribute in the HTML code\n2. Change: src="YOUR_PROFILE_IMAGE.jpg"\n3. Use a local path or hosted URL');
-        });
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.3 - 0.1; // Slowly float up
+                this.speedX = (Math.random() - 0.5) * 0.2;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (this.y < 0) this.y = canvas.height;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.x > canvas.width) this.x = 0;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = particleColor;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(window.innerWidth / 15, 60); // Responsive amount
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // ========== MISC ==========
+        function downloadResume(e) {
+            e.preventDefault();
+            alert('Resume download clicked! Add your PDF path in the code.');
+        }
     </script>
 </body>
-
 </html>
